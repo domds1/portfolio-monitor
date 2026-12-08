@@ -111,19 +111,19 @@ def monitor_portfolio() -> None:
         total_portfolio_value=total_portfolio_value,
     )
 
-    print("Current portfolio allocation:")
+    print("    Current portfolio allocation:")
     for ticker in TARGET_CONFIG:
         actual_value = portfolio_values.get(ticker, 0.0)
         actual_weight = (actual_value / total_portfolio_value) * 100.0
-        print(f"- {ticker}: {actual_weight:.2f}%")
+        print(f"      - {ticker}: {actual_weight:.2f}%")
 
     if alerts:
         message = build_alert_message(alerts, summary_lines)
         try:
             send_telegram_message(message)
         except (RuntimeError, ValueError) as exc:
-            print(f"Telegram alert was not sent: {exc}")
+            print(f"    Telegram alert was not sent: {exc}")
             return
-        print("Telegram alert sent successfully.")
+        print("    Telegram alert sent successfully.")
     else:
-        print("All monitored assets are within allowed threshold ranges.")
+        print("    All monitored assets are within allowed threshold ranges.")
